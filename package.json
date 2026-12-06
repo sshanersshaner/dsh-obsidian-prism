@@ -1,6 +1,6 @@
 {
   "name": "dsh-prism-skin",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "Prism materials, full or energy-saving effects and original pixel companions with inertial throws for DeepSeek Harness. Independent adaptation of Obsidian Prism.",
   "type": "module",

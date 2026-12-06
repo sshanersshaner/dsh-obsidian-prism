@@ -79,6 +79,42 @@ test('full and eco mode migrate old settings without changing motion or companio
   store.dispose();
 });
 
+test('ripple frequency defaults to medium and persists all four tiers without changing existing preferences', () => {
+  const old = { motion: 'ultra', performanceMode: 'eco', mascot: 'minis', ambient: false };
+  const win = storageWindow(JSON.stringify(old));
+  const store = createPrismStore(win);
+  assert.equal(store.getSnapshot().prefs.rippleFrequency, 'medium');
+  for (const key of Object.keys(old)) assert.equal(store.getSnapshot().prefs[key], old[key]);
+  for (const rippleFrequency of ['low', 'medium', 'high', 'unlimited']) {
+    store.update({ rippleFrequency });
+    const reloaded = createPrismStore(storageWindow(win.localStorage.getItem()));
+    assert.equal(reloaded.getSnapshot().prefs.rippleFrequency, rippleFrequency);
+    reloaded.dispose();
+    win.external(JSON.stringify({ ...old, rippleFrequency }));
+    assert.equal(store.getSnapshot().prefs.rippleFrequency, rippleFrequency);
+  }
+  for (const rippleFrequency of [null, 500, '', 'invalid', '__proto__']) {
+    assert.equal(normalizePrism({ rippleFrequency }).rippleFrequency, 'medium');
+  }
+  store.reset();
+  assert.equal(store.getSnapshot().prefs.rippleFrequency, 'medium');
+  store.dispose();
+});
+
+test('ripple frequency settings use localized tier names without numeric intervals', async () => {
+  const messages = JSON.parse(await read('src/messages.json'));
+  const tiers = ['low', 'medium', 'high', 'unlimited'];
+  assert.deepEqual(tiers.map(key => messages.zh[key]), ['低', '中', '高', '不限制']);
+  for (const lang of ['en', 'zh']) {
+    for (const key of ['rippleFrequency', ...tiers]) assert.doesNotMatch(messages[lang][key], /\d/);
+  }
+  const runtime = await read('src/client-runtime.js');
+  assert.ok(runtime.includes("select('rippleFrequency', ['low', 'medium', 'high', 'unlimited'])"));
+  assert.ok(runtime.includes('rippleFrequency: prefs.rippleFrequency'));
+  assert.ok(runtime.includes('mountPrismAmbient(canvasRef.current, { tier, mode, rippleFrequency,'));
+  assert.ok(runtime.includes('[tier, mode, rippleFrequency,'), 'frequency changes restart the ambient effect immediately');
+});
+
 test('storage faults preserve usable in-page settings, sync tabs and remove listeners', () => {
   const win = storageWindow('{invalid');
   const store = createPrismStore(win);

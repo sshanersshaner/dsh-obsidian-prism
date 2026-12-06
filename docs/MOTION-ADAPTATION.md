@@ -7,7 +7,7 @@
 ```js
 const effects = createPrismEffects(window, document, { tier, mode });
 const ambient = mountPrismAmbient(canvas, {
-  tier, mode, glowCanvas, accent, darkPalette, lightPalette,
+  tier, mode, rippleFrequency, glowCanvas, accent, darkPalette, lightPalette,
   getExcludedRects: () => currentInputCardRects,
 });
 const rim = mountPrismRim(rimCanvas, { mode, tier, getState });
@@ -38,6 +38,8 @@ The local `surface-layout.js` adapter only reads `[data-composer-card]` geometry
 
 These rates are scheduling limits, not measured device frame rates or battery savings. The original wave solver advances by actual elapsed seconds split into at most 50ms steps, with 150ms bounded catch-up. This preserves the 1.0.1 slow-tier timing fix.
 
+`rippleFrequency` is `low | medium | high | unlimited`, defaulting to `medium` for existing or invalid preferences without changing the localStorage key. Low/Medium/High impose a shared minimum interval of 1500/1000/500 ms between press disturbances and movement skimmers. The first eligible disturbance is immediate; suppressed events are dropped, never queued. Unlimited retains immediate presses and the original Full/Eco movement sampling floor of 16/48 ms. Aura tracking, rendering FPS and wave propagation are unchanged. Settings display localized tier names only, without numeric intervals.
+
 React owns stable glyph and glow canvas nodes; switching mode changes the Ambient key to unmount and recreate the nodes because browsers cannot switch a canvas between WebGL and 2D contexts. Each renderer release on resize, pause or effect restart uses `dispose(true)` to retain the context while releasing renderer resources. A shared WeakMap remembers only confirmed WebGL2 contexts across same-node effect restarts; final detached-node cleanup explicitly loses those contexts after removing listeners, without allocating any new context during cleanup. Backing dimensions are zeroed during sleep; no Canvas2D context is requested just to clear a WebGL canvas.
 
 Hidden/blurred/offscreen/disconnected/reduced-motion/off states stop RAF and release the backing stores; observers and focus/visibility events wake the layer. Adapter context-loss listeners independently call `preventDefault()` so recovery remains possible even after internal renderer listeners were removed during a pause.
@@ -62,6 +64,6 @@ Full/Eco use the same original drag velocity filter, 35ms stop-before-release ru
 
 The ambient renderer's original 2D fallback covers unavailable WebGL. If a WebGL context was acquired but shader compilation/linking then fails, the same canvas cannot acquire a 2D context; the glyph or glow layer may remain unavailable. This upstream boundary is retained and not described as universal fallback. Energy saving uses a newly keyed 2D glyph canvas and omits the glow and animated rim.
 
-The existing checks cover source spring/wave golden fixtures and direct parity with the pinned upstream checkout, rendering budgets/spectra and pointer bounds, paused context recovery, subtle pulse frames, and real drag/release/launch functions through pure-state harnesses. The latest local integration run passed 35 checks with no failures or skips, including generated Client freshness, card geometry and radius transitions, pointer exclusions, composer-rim cleanup and a static companion layer/pointer contract. Client syntax and original companion artwork/algorithm parity also passed. Without the optional upstream checkout, three parity checks are skipped and the remaining checks still run.
+The existing checks cover source spring/wave golden fixtures and direct parity with the pinned upstream checkout, rendering budgets/spectra and pointer bounds, paused context recovery, subtle pulse frames, and real drag/release/launch functions through pure-state harnesses. The latest local integration run passed 38 checks with no failures or skips, including shared ripple cooldown boundaries in Full/Eco, Unlimited behavior, frequency persistence and tier-only labels, generated Client freshness, card geometry and radius transitions, pointer exclusions, composer-rim cleanup and a static companion layer/pointer contract. Client syntax and original companion artwork/algorithm parity also passed. Without the optional upstream checkout, three parity checks are skipped and the remaining checks still run.
 
 The latest companion correction raises `.ps-pet-roof` from z-index 8 to 20; the container remains pointer-transparent and actors retain pointer-events:auto. The wrappers still add no stacking context. No browser hit stack, host inert state or popover portal ancestry was inspected, so actual interaction recovery and popover ordering are unverified. These checks do not claim live canvas, pointer, touch, screen-reader or performance validation. Restart DSH to load the corrected Client and inspect companions, input/send controls and overlapping popovers in both modes.

@@ -121,6 +121,56 @@ test('captured background points exclude current composer bounds and other panes
   assert.ok(point(rect, 200, 550, [null, { ...card, height: 0 }, { ...card, left: NaN }]), 'invalid or empty exclusions do not block background points');
 });
 
+test('ripple frequency throttles real press and skimmer handlers with one shared cooldown', async () => {
+  const source = await read('src/effects.js');
+  const interval = source.slice(source.indexOf('  const rippleInterval ='), source.indexOf('  const aura ='));
+  const handler = source.slice(source.indexOf('  const disturbAt ='), source.indexOf('  const onMove ='));
+  const point = evaluateFactory(source, 'prismRoofPoint');
+  // Pure event-handler boundary: no DOM/React/canvas rendering is simulated.
+  function harness(rippleFrequency, full) {
+    let now = 0, inactive = false;
+    const calls = [];
+    const state = {
+      rippleFrequency, disabled: () => inactive,
+      canvas: { getBoundingClientRect: () => ({ left: 0, top: 0, width: 800, height: 600 }) },
+      prismRoofPoint: point, getExcludedRects: () => [{ left: 0, top: 500, width: 800, height: 100 }],
+      window: { performance: { now: () => now } },
+      ripple: { RIPPLE: { cellWidth: 10, cellHeight: 10 } },
+      waves: { disturb: () => calls.push(['press', now]), skimmer: () => calls.push(['move', now]) },
+      profile: () => ({ full }), aura: {}, auraAt: -Infinity, wake() {}, resize() {},
+    };
+    const disturb = vm.runInNewContext(`${interval}\n${handler}\n;disturbAt`, state);
+    return {
+      calls,
+      send(time, press, x = 50, y = 50) { now = time; disturb({ clientX: x, clientY: y }, press); },
+      disable(value) { inactive = value; },
+    };
+  }
+  for (const full of [true, false]) {
+    for (const [frequency, gap] of [['low', 1500], ['medium', 1000], ['high', 500], ['invalid', 1000]]) {
+      const h = harness(frequency, full);
+      h.send(0, true); // First event is immediate, even at performance.now() === 0.
+      h.send(gap - 1, true);
+      h.send(gap, false, 200); // A move consumes the same budget as a press.
+      h.send(gap + 1, true);
+      h.send(2 * gap - 1, true);
+      h.send(2 * gap, true);
+      h.send(3 * gap, true, 50, 550); // Excluded input must not spend the budget.
+      h.send(3 * gap, true);
+      h.disable(true); h.send(4 * gap, true);
+      h.disable(false); h.send(4 * gap, true);
+      assert.deepEqual(h.calls, [['press', 0], ['move', gap], ['press', 2 * gap], ['press', 3 * gap], ['press', 4 * gap]], `${frequency}/${full}`);
+    }
+    const h = harness('unlimited', full);
+    const originalMoveGap = full ? 16 : 48;
+    h.send(0, true); h.send(0, true); h.send(1, true);
+    h.send(originalMoveGap, false, 200);
+    h.send(originalMoveGap + 1, false, 350);
+    h.send(originalMoveGap + 1, true);
+    assert.deepEqual(h.calls, [['press', 0], ['press', 0], ['press', 1], ['move', originalMoveGap + 1], ['press', originalMoveGap + 1]], 'unlimited retains immediate presses and the original mode-specific move sampling');
+  }
+});
+
 test('original horizon renderer is exported alongside the glyph renderer', () => {
   const ripple = evaluateFactory(rippleSource, 'createPrismRipple')();
   assert.equal(typeof ripple.mountBrandHorizonGlow, 'function');

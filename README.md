@@ -4,7 +4,13 @@
 
 Prism is an independent DeepSeek Harness appearance bundle derived from [Obsidian Prism by RMvdesi](https://github.com/RMvdesi/obsidian-prism), pinned to commit `f9294d6bb617ed45a1830b441ac5e1ca2795d6b7`. It adapts the visual materials, motion and pixel companion interactions for DSH, under GPL-3.0-only.
 
-Repository: `dsh-obsidian-prism`; installable package: `dsh-prism-skin@1.1.0`.
+Repository: `dsh-obsidian-prism`; installable package: `dsh-prism-skin@1.1.1`.
+
+## v1.1.1 更新简介 / What's new
+
+新增 **波纹频率：低 / 中 / 高 / 不限制**，默认中。低、中、高分别对应新波纹最小触发间隔 1.5 秒、1 秒、0.5 秒；设置界面只显示档位名称。点击波纹和快速移动拖尾共用限频，完整／节能模式均适用；不限制沿用原触发规则，已有波纹继续平滑播放，旧配色、动效和宠物选项保持。入口：**插件 → Prism 外观 → 波纹频率**。
+
+Adds Low / Medium / High / Unlimited ripple frequency, defaulting to Medium. Press waves and movement trails share the selected minimum trigger interval in both effects modes; settings show tier names only. Existing appearance and companion preferences are preserved. See [release notes](docs/RELEASE-NOTES.md).
 
 ## Included settings
 
@@ -28,10 +34,11 @@ Build from source with Node.js **22.18.0 or newer**: run `npm run build`, `npm t
 - Motion: Off, Subtle, Standard, or Ultra.
 - Companions: Off, Crab and cat, Mini crabs, Four companions, or Four companions and mini crabs.
 - Background ripples: optional glyph and glow layers across the main conversation background. Pointer movement and presses outside the input card disturb the waves; the opaque input card covers the background and its rectangle is excluded from wave input.
+- Ripple frequency: Low, Medium (default), High, or Unlimited. Press waves and movement trails share the selected trigger limit in both rendering modes; Unlimited keeps the original triggering behavior. Settings show tier names only.
 
 The bundle keeps DSH's light/dark preference and stores display preferences in this browser's `localStorage` under `dsh-prism:appearance:v1`. It does not store account, session, message, or profile data. Companion controls include click, pet, donut, coffee, drag, stack, and keyboard actions shown in the settings help.
 
-The current local 1.1.0 correction follows the reference layout: the colored outline surrounds the real input card, companions stand at its top edge, and glyph waves fill the main conversation background outside the opaque card. It replaces the earlier 120px roof that incorrectly combined the background, rim and crystal bar. The upstream model/effort crystal bar is not a composer effect and is no longer mounted here.
+The layout correction carried forward from 1.1.0 follows the reference layout: the colored outline surrounds the real input card, companions stand at its top edge, and glyph waves fill the main conversation background outside the opaque card. It replaces the earlier 120px roof that incorrectly combined the background, rim and crystal bar. The upstream model/effort crystal bar is not a composer effect and is no longer mounted here.
 
 The skin targets the current DSH 0.2.2-rc.5 semantic UI attributes for composer, header, menus, sidebar, and code cards. Static checks and source-level checks are included with the bundle. Live visual rendering, pointer behavior, accessibility, performance, and narrow-window behavior require verification in the running application.
 
@@ -39,15 +46,16 @@ The skin targets the current DSH 0.2.2-rc.5 semantic UI attributes for composer,
 
 Version 1.1.0 adds Full / Energy saving mode without changing the preference storage key. Existing palette, motion and companion choices are preserved; settings from 1.0.1 default to Full when the new field is absent. Both modes respect Motion Off and the system reduced-motion preference, so these settings suppress throws and ambient animation.
 
-The included companion-layer correction raises the companion roof from z-index 8 to 20 while keeping blank space pointer-transparent. Build, Client syntax, 35 local checks and the original artwork/algorithm comparison passed on 2026-12-06. Three checks compare against an optional upstream checkout and are skipped when that checkout is absent; the remaining checks can run from this repository alone.
+The included companion-layer correction raises the companion roof from z-index 8 to 20 while keeping blank space pointer-transparent. Build, Client syntax, 38 local checks (including ripple frequency) and the original artwork/algorithm comparison passed on 2026-12-06. Three checks compare against an optional upstream checkout and are skipped when that checkout is absent; the remaining checks can run from this repository alone.
 
 Known verification limit: the latest companion hit-target correction has not been verified in the running UI. Restart DSH after updating and check companion interactions, input/send controls and popovers overlapping companions in both rendering modes. Static layer checks do not prove actual browser hit-testing or popover stacking. See [the motion notes](docs/MOTION-ADAPTATION.md) for implementation and rendering limits.
 
 中文使用与停用：
 
 - 打开 **插件 → Prism 外观** 的详情页，首先用 **效果模式 → 完整 / 节能** 切换。完整保留原版字形涟漪、辉光、输入卡片近场边缘光、指针效果及材质；节能降低绘制开销并省去辉光和动态边缘光，保留宠物互动和松手惯性。动效强度仍可独立选轻微/标准/强烈；若选关闭或系统开启“减少动态效果”，惯性与环境动效会停止。
-- 本次布局纠正：彩框围绕真实输入框，宠物站在卡片上沿，字形波纹铺主会话背景并排除输入框内的指针扰动；不再把三者合并成120px屋顶，也不把原模型/effort晶体条当作输入框效果。版本仍为本地链接的1.1.0，需重启应用后看实际画面；源码复核不等于截图验收。
+- 本次布局纠正：彩框围绕真实输入框，宠物站在卡片上沿，字形波纹铺主会话背景并排除输入框内的指针扰动；不再把三者合并成120px屋顶，也不把原模型/effort晶体条当作输入框效果。本次1.1.1保留该布局，更新后需完整重启应用加载；用户已反馈当前版本可以使用，源码检查仍不能代替所有设备和场景的验收。
 - 深浅配色、圆角、宠物阵容和背景涟漪都在此页修改；明暗模式继续由 DSH 控制。旧版选项会保留，新模式默认完整。
+- **波纹频率** 可选 **低 / 中 / 高 / 不限制**，默认中；点击波纹和快速移动拖尾共用限频，完整/节能均生效。设置只显示档位名称，选择后即时保存；不限制沿用原触发规则。
 - 宠物：点击轻戳、按住抚摸、右键喂甜甜圈、Alt+点击给咖啡；拖动中直接松手会按方向与速度惯性抛出，停住再松手可放下或叠放。聚焦后可用 Enter/空格、P、F、C、方向键、S、Escape；完整含义见配置页“宠物操作”。迷你蟹操作以自身提示为准。
 - 只想恢复原外观：取消 **启用 Prism**；要重置选项：点击 **恢复默认**。前者保留当前选项，后者重置展示偏好。
 - 要完全停用运行中的插件：在插件管理页关闭本 bundle，按管理器提示刷新或重启。需要移除时使用插件管理页的移除操作；取消“启用 Prism”不会卸载 bundle，移除也不会主动删除浏览器中的展示偏好。

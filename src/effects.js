@@ -166,7 +166,7 @@ function releasePrismCanvasContexts(canvases) {
   }
 }
 
-function mountPrismAmbient(canvas, { tier = 'standard', mode = 'full', glowCanvas = null, accent = 'follow', darkPalette = 'obsidian', lightPalette = 'crystal', getExcludedRects = () => [] } = {}) {
+function mountPrismAmbient(canvas, { tier = 'standard', mode = 'full', rippleFrequency = 'medium', glowCanvas = null, accent = 'follow', darkPalette = 'obsidian', lightPalette = 'crystal', getExcludedRects = () => [] } = {}) {
   const document = canvas?.ownerDocument;
   const window = document?.defaultView;
   if (!canvas || !window || !document) return { dispose() {} };
@@ -175,7 +175,8 @@ function mountPrismAmbient(canvas, { tier = 'standard', mode = 'full', glowCanva
   const reduced = (() => { try { return window.matchMedia('(prefers-reduced-motion: reduce)'); } catch { return null; } })();
   let waves = null, field = null, glow = null, raf = 0, lastFrame = 0, width = 0, height = 0, dpr = 0;
   let disposed = false, intersecting = true, blurred = false, contextLost = false;
-  let lastX = null, lastY = null, lastMoveAt = 0, lastDisturbAt = 0, carry = 0;
+  const rippleInterval = ({ low: 1500, medium: 1000, high: 500, unlimited: 0 })[rippleFrequency] ?? 1000;
+  let lastX = null, lastY = null, lastMoveAt = 0, lastDisturbAt = -Infinity, carry = 0;
   const aura = { x: 0, y: 0, radius: 230, active: false, strength: 0 };
   let auraAt = -Infinity;
   const options = { accent, darkPalette, lightPalette };
@@ -274,9 +275,11 @@ function mountPrismAmbient(canvas, { tier = 'standard', mode = 'full', glowCanva
     aura.x = point.x; aura.y = point.y; auraAt = now;
     const column = Math.floor(point.x / ripple.RIPPLE.cellWidth), row = Math.floor(point.y / ripple.RIPPLE.cellHeight);
     if (press) {
-      waves.disturb(column, row, profile().full ? undefined : { amplitudeScale: .65, radiusScale: .8, duration: .28 });
-      lastDisturbAt = now;
-    } else if (lastX !== null && now - lastDisturbAt >= (profile().full ? 16 : 48)) {
+      if (now - lastDisturbAt >= rippleInterval) {
+        waves.disturb(column, row, profile().full ? undefined : { amplitudeScale: .65, radiusScale: .8, duration: .28 });
+        lastDisturbAt = now;
+      }
+    } else if (lastX !== null && now - lastDisturbAt >= Math.max(rippleInterval, profile().full ? 16 : 48)) {
       const distance = Math.hypot(point.x - lastX, point.y - lastY);
       const speed = distance / Math.max(.004, (now - lastMoveAt) / 1000);
       carry += distance;

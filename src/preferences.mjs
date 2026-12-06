@@ -3,11 +3,12 @@
 // Source f9294d6bb617ed45a1830b441ac5e1ca2795d6b7; DSH mapping modified 2026-12-05.
 export const PRISM_DEFAULTS = Object.freeze({
   enabled: true, darkPalette: 'obsidian', lightPalette: 'crystal', accent: 'follow',
-  corners: 'balanced', motion: 'standard', performanceMode: 'full', mascot: 'quad', ambient: true,
+  corners: 'balanced', motion: 'standard', performanceMode: 'full', mascot: 'quad', ambient: true, rippleFrequency: 'medium',
 });
 const PRISM_CHOICES = {
   darkPalette: ['obsidian', 'warm'], lightPalette: ['crystal', 'alabaster'],
   accent: ['follow', 'cobalt', 'iris', 'amber', 'mono'], corners: ['sharp', 'balanced', 'soft'],
+  rippleFrequency: ['low', 'medium', 'high', 'unlimited'],
   motion: ['off', 'subtle', 'standard', 'ultra'], performanceMode: ['full', 'eco'], mascot: ['off', 'crab', 'minis', 'quad', 'quad-minis'],
 };
 export function normalizePrism(input) {

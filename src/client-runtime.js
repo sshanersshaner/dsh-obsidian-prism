@@ -36,7 +36,7 @@ return {
             select('darkPalette', ['obsidian', 'warm']), select('lightPalette', ['crystal', 'alabaster']),
             select('accent', ['follow', 'cobalt', 'iris', 'amber', 'mono']), select('corners', ['sharp', 'balanced', 'soft']),
             select('motion', ['off', 'subtle', 'standard', 'ultra']), select('mascot', ['off', 'crab', 'minis', 'quad', 'quad-minis']),
-            toggle('ambient')),
+            toggle('ambient'), select('rippleFrequency', ['low', 'medium', 'high', 'unlimited'])),
           h('p', { className: 'ps-muted' }, text('performanceHelp')),
           h('p', { className: 'ps-muted' }, text('motionHelp')),
           h('button', { type: 'button', onClick: () => store.reset() }, text('reset')),
@@ -87,16 +87,16 @@ return {
           h('div', { ref: hostRef, className: 'ps-mascot-stage', 'data-dsh-prism-owned': 'mascot' }),
           failed && h('p', { role: 'status', className: 'ps-roof-error' }, text('stageError')));
       }
-      function Ambient({ tier, mode, accent, darkPalette, lightPalette, surfaceRef }) {
+      function Ambient({ tier, mode, rippleFrequency, accent, darkPalette, lightPalette, surfaceRef }) {
         const canvasRef = React.useRef(null);
         const glowRef = React.useRef(null);
         const theme = React.useSyncExternalStore(subscribeTheme, getTheme);
         const scheme = theme.active.colorScheme;
         React.useEffect(() => {
-          const layer = mountPrismAmbient(canvasRef.current, { tier, mode, glowCanvas: glowRef.current, accent, darkPalette, lightPalette,
+          const layer = mountPrismAmbient(canvasRef.current, { tier, mode, rippleFrequency, glowCanvas: glowRef.current, accent, darkPalette, lightPalette,
             getExcludedRects: () => Array.from(surfaceRef.current?.querySelectorAll('[data-composer-card]') || [], card => card.getBoundingClientRect()) });
           return () => layer.dispose();
-        }, [tier, mode, accent, darkPalette, lightPalette, scheme, surfaceRef]);
+        }, [tier, mode, rippleFrequency, accent, darkPalette, lightPalette, scheme, surfaceRef]);
         return h('div', { className: 'ps-ambient-layer', 'data-prism-mode': mode, 'aria-hidden': 'true' },
           h('canvas', { ref: glowRef, className: 'ps-glow' }),
           h('canvas', { ref: canvasRef, className: 'ps-ambient' }));
@@ -130,7 +130,7 @@ return {
         // Keep children in the same foreground wrapper even when Prism is disabled.
         return h('div', { ref: surfaceRef, className: 'ps-conversation-surface' },
           prefs.enabled && prefs.ambient && prefs.motion !== 'off' && h(Ambient, { key: prefs.performanceMode,
-            tier: prefs.motion, mode: prefs.performanceMode, accent: prefs.accent, darkPalette: prefs.darkPalette,
+            tier: prefs.motion, mode: prefs.performanceMode, rippleFrequency: prefs.rippleFrequency, accent: prefs.accent, darkPalette: prefs.darkPalette,
             lightPalette: prefs.lightPalette, surfaceRef }),
           h('div', { className: 'ps-surface-content' }, children),
           prefs.enabled && bounds && h(ComposerRim, { prefs, bounds }),

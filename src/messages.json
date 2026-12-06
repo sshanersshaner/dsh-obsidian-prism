@@ -1,0 +1,30 @@
+{
+  "en": {
+    "title": "Prism appearance", "scope": "Changes apply immediately in this browser. DSH still controls light/dark mode and font size.",
+    "enabled": "Enable Prism", "darkPalette": "Dark palette", "lightPalette": "Light palette", "accent": "Accent", "corners": "Corners", "motion": "Motion", "mascot": "Companions", "ambient": "Background ripples", "reset": "Restore defaults",
+    "obsidian": "Obsidian", "warm": "Warm", "crystal": "Crystal", "alabaster": "Alabaster", "follow": "Follow palette", "cobalt": "Cobalt", "iris": "Iris", "amber": "Amber", "mono": "Monochrome", "sharp": "Sharp", "balanced": "Balanced", "soft": "Soft", "off": "Off", "subtle": "Subtle", "standard": "Standard", "ultra": "Ultra", "crab": "Crab and cat", "minis": "Mini crabs", "quad": "Four companions", "quad-minis": "Four companions and mini crabs",
+    "saved": "Preferences stay in this browser and changes are saved immediately.", "storageIssue": "Browser storage is unavailable or contains invalid data. Changes work for this page; saving may fail until storage is available.",
+    "performanceMode": "Effects mode", "full": "Full", "eco": "Energy saving",
+    "performanceHelp": "Full restores the original background glyph waves, horizon glow, composer rim lighting and pointer effects. Energy saving lowers drawing resolution and ambient frame rate; companion interactions and throw physics stay the same. Motion strength remains a separate setting.",
+    "motionHelp": "Off freezes companion motion and hides ripples. System reduced motion also takes priority in both modes. Turning companions off removes their stage.",
+    "helpTitle": "Companion controls", "help": "Click to poke, hold to pet, right-click for a donut, Alt-click for coffee. Drag and release while moving to throw with your release velocity; pause before releasing to place or stack. With a companion focused: Enter/Space pokes, P pets, F feeds a donut, C gives coffee, arrows move/toss/release, S stacks, Escape releases.",
+    "credits": "Independent DSH adaptation of Obsidian Prism by RMvdesi. Original pixel art and interactions retained. GPL-3.0-only; see the included notices.",
+    "roof": "Prism companion roof", "stageError": "Companions could not start. Open Prism in Plugins to turn them off or retry after refreshing.",
+    "clawd": "Clawd crab", "cat": "Gemini cat", "dragon": "GPT dragon", "whale": "DeepSeek whale", "cowboy": "Cowboy mini crab", "shades": "Shades mini crab", "wizard": "Wizard mini crab",
+    "petHint": "Enter/Space: poke; P: pet; F: donut; C or Alt+Enter: coffee; arrows: move/toss/release; S: stack; Escape: release", "miniHint": "Enter/Space: interact; arrows: move/toss/release; S: stack; Escape: release"
+  },
+  "zh": {
+    "title": "Prism 外观", "scope": "修改在当前浏览器立即生效。明暗模式和字号仍由 DSH 设置控制。",
+    "enabled": "启用 Prism", "darkPalette": "深色配色", "lightPalette": "浅色配色", "accent": "强调色", "corners": "圆角", "motion": "动效", "mascot": "像素伙伴", "ambient": "背景涟漪", "reset": "恢复默认",
+    "obsidian": "Obsidian · 冷黑", "warm": "Warm · 暖黑", "crystal": "Crystal · 冷白", "alabaster": "Alabaster · 米白", "follow": "跟随配色", "cobalt": "钴蓝", "iris": "鸢尾紫", "amber": "琥珀", "mono": "单色", "sharp": "利落", "balanced": "均衡", "soft": "柔和", "off": "关闭", "subtle": "轻微", "standard": "标准", "ultra": "强烈", "crab": "螃蟹与猫", "minis": "迷你蟹", "quad": "四位伙伴", "quad-minis": "四位伙伴与迷你蟹",
+    "saved": "展示偏好只保存在当前浏览器，修改后立即保存。", "storageIssue": "浏览器存储不可用或数据损坏。修改仍在当前页面生效；存储恢复前可能无法保存。",
+    "performanceMode": "效果模式", "full": "完整", "eco": "节能",
+    "performanceHelp": "完整模式还原主会话背景的原版字形涟漪、地平线辉光、输入框近场彩边与指针效果；节能模式降低绘制分辨率和环境动效帧率，保留输入框细彩边。两种模式均保留宠物互动与松手惯性，动效强度可另外调整。",
+    "motionHelp": "关闭动效会冻结宠物动作并隐藏涟漪；两种模式都遵循系统“减少动态效果”。关闭像素伙伴会移除舞台。",
+    "helpTitle": "宠物操作", "help": "点击轻戳，按住抚摸，右键喂甜甜圈，Alt+点击给咖啡。拖动中松手会按释放方向与速度惯性抛出；停住再松手可放下或叠放。聚焦宠物后：Enter/空格轻戳，P 抚摸，F 喂甜甜圈，C 给咖啡，方向键移动/抛起/放下，S 叠放，Escape 解叠。",
+    "credits": "基于 RMvdesi 的 Obsidian Prism 独立适配 DSH，保留原像素图与交互。采用 GPL-3.0-only；归属与许可见随附通知。",
+    "roof": "Prism 输入框屋顶伙伴", "stageError": "宠物启动失败。可在插件页的 Prism 设置中关闭，或刷新后重试。",
+    "clawd": "Clawd 螃蟹", "cat": "Gemini 猫", "dragon": "GPT 龙", "whale": "DeepSeek 鲸鱼", "cowboy": "牛仔迷你蟹", "shades": "墨镜迷你蟹", "wizard": "巫师迷你蟹",
+    "petHint": "Enter/空格：轻戳；P：抚摸；F：甜甜圈；C 或 Alt+Enter：咖啡；方向键：移动/抛起/放下；S：叠放；Escape：解叠", "miniHint": "Enter/空格：互动；方向键：移动/抛起/放下；S：叠放；Escape：解叠"
+  }
+}

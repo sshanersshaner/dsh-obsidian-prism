@@ -1,0 +1,9 @@
+node_modules/
+*.tmp
+.DS_Store
+.env
+.env.*
+*.zip
+_publish-tools/
+_research/
+.learnings/

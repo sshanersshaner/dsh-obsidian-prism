@@ -1,0 +1,13 @@
+/* Current DSH 0.2.2-rc.5 data attributes verified in installed frontend output.
+ * See workspace docs/DSH-RESEARCH.md for evidence; no hashed classes.
+ */
+body[data-dsh-prism-skin] [data-chat-flow-kind] [data-code-wrap]:has([data-code-block-banner]) {
+  background-color: var(--dsw-alias-bg-layer-1);
+  border-color: var(--dsw-alias-border-l2);
+  border-radius: var(--dsw-radius-lg);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--dsw-alias-label-primary) 5%, transparent);
+}
+body[data-dsh-prism-skin] [data-chat-flow-kind] [data-code-block-banner] {
+  background-image: linear-gradient(120deg, color-mix(in srgb, var(--dsw-alias-brand-primary) 7%, transparent), transparent 70%);
+  border-color: var(--dsw-alias-border-l1);
+}

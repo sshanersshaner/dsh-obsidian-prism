@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Prism appearance icon</title>
+  <desc id="desc">A faceted prism with a small companion star.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0b0e"/>
+      <stop offset="1" stop-color="#1b1a2a"/>
+    </linearGradient>
+    <linearGradient id="facet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8fd3ff"/>
+      <stop offset=".52" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#d97757"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+  <path d="M64 20 99 40 91 91 64 108 37 91 29 40Z" fill="url(#facet)" opacity=".92"/>
+  <path d="m64 20 0 88M29 40l35 20 35-20M37 91l27-31 27 31" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m94 24 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#fff" opacity=".9"/>
+  <circle cx="64" cy="60" r="5" fill="#fff" opacity=".85"/>
+</svg>

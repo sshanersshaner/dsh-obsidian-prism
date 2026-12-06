@@ -1,0 +1,122 @@
+/* SPDX-License-Identifier: GPL-3.0-only
+ * Geometry from obsidian-prism/style.css:510-518, commit
+ * f9294d6bb617ed45a1830b441ac5e1ca2795d6b7; DSH-owned stage adaptation.
+ * Modified 2026-12-05 by the Skin workspace contributors.
+ * React mounts this as a real-height child of the official composer slot.
+ */
+.ps-mascot-stage {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: var(--ps-mascot-height, 96px);
+  min-height: 84px;
+  max-height: 110px;
+  flex: 0 0 auto;
+  z-index: 22;
+  visibility: visible;
+  overflow: visible;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+.ps-roof[data-prism-mode="full"] .ps-mascot-stage {
+  --ps-mascot-height: 120px;
+  max-height: 132px;
+}
+
+.ps-mascot-stage .ag-v2-mascot-actor {
+  position: absolute;
+  inset: auto auto 0 0;
+  width: 96px;
+  height: 84px;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-drag: none;
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1);
+}
+
+.ps-mascot-stage .ag-v2-mascot-actor::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  width: 44px;
+  height: 8px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: radial-gradient(50% 50% at 50% 50%, #0000006b, #00000029 58%, #0000);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ps-mascot-stage .ag-v2-mascot-canvas {
+  position: relative;
+  z-index: 1;
+  width: 96px;
+  height: 84px;
+  display: block;
+  image-rendering: pixelated;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.ps-mascot-stage .ag-v2-mini-pile {
+  position: absolute;
+  left: 12px;
+  bottom: 1px;
+  height: 32px;
+  display: none;
+  align-items: flex-end;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.ps-mascot-stage .ag-v2-mini-crab-canvas {
+  position: absolute;
+  inset: auto auto 0 0;
+  width: 40px;
+  height: 32px;
+  image-rendering: pixelated;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-drag: none;
+  transition: transform .1s linear;
+}
+
+.ps-mascot-stage :is(.ag-v2-mascot-actor, .ag-v2-mini-crab-canvas):is(:active, [data-direct="1"]) {
+  transition: none !important;
+  will-change: transform;
+}
+
+.ps-mascot-stage :is(.ag-v2-mascot-actor, .ag-v2-mini-crab-canvas):is(:active, [data-dragging="1"]) {
+  cursor: grabbing !important;
+}
+
+.ps-mascot-stage :is(.ag-v2-mascot-actor, .ag-v2-mini-crab-canvas):focus-visible {
+  outline: 2px solid var(--ps-mascot-focus, var(--dsw-alias-label-primary));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.ps-mascot-stage[data-ag-mascot-peek="1"] :is(.ag-v2-mascot-actor, .ag-v2-mini-crab-canvas, .ag-v2-mini-pile) {
+  pointer-events: none !important;
+  cursor: default !important;
+}
+
+.ps-mascot-stage[data-ag-mascot-peek="1"] .ag-v2-mascot-actor::after {
+  opacity: 0;
+}
+
+.ps-mascot-stage[data-ag-cs-motion="off"] :is(.ag-v2-mascot-actor, .ag-v2-mini-crab-canvas) {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-mascot-stage :is(.ag-v2-mascot-actor, .ag-v2-mini-crab-canvas) {
+    transition: none !important;
+  }
+}
